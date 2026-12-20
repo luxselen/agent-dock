@@ -1,0 +1,21 @@
+{
+  "id": "product-content-batch",
+  "name": "商品内容批量素材包",
+  "category": "内容",
+  "description": "规则草稿：按商品与渠道生成标题/卖点/详情提纲素材包；需人工或模型完善，不自动发布。",
+  "tags": ["规则草稿", "批量", "商品内容"],
+  "inputs": [
+    {"name": "product", "label": "商品/主题", "type": "text", "required": true, "placeholder": "例如：便携咖啡杯"},
+    {"name": "channel", "label": "目标渠道", "type": "text", "required": false, "default": "站内详情页"},
+    {"name": "tone", "label": "语气", "type": "text", "required": false, "default": "简洁可信"}
+  ],
+  "steps": [
+    {"step_type": "builtin", "action": "render_template_text", "alias": "draft", "pause_for_approval": true, "action_args": {"kind": "product_draft", "product": "{{product}}", "channel": "{{channel}}", "tone": "{{tone}}"}, "timeout_sec": 60},
+    {"step_type": "builtin", "action": "export_report", "alias": "report", "action_args": {"title": "商品内容素材包（{{product}}）"}, "timeout_sec": 60}
+  ],
+  "required_credentials": [],
+  "env_hint": "",
+  "risk_notes": ["规则草稿，需人工或模型完善后才能使用", "不自动对外发布、不写 CRM/ERP、不自动发邮件"],
+  "outputs": ["商品素材草稿 step-1.md", "素材包 report.md"],
+  "schedule_hint": "按需触发"
+}

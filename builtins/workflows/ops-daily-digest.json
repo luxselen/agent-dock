@@ -1,0 +1,20 @@
+{
+  "id": "ops-daily-digest",
+  "name": "任务/运维日报复盘",
+  "category": "运维",
+  "description": "零凭证开箱即跑：刷新任务概览视图、导出任务汇总报告、生成运营日报摘要。",
+  "tags": ["零Key", "日报", "复盘"],
+  "inputs": [
+    {"name": "date", "label": "日期说明", "type": "text", "required": false, "default": "今天", "placeholder": "例如今天 / 2026-12-17"}
+  ],
+  "steps": [
+    {"step_type": "builtin", "action": "refresh_view", "alias": "refresh", "action_args": {"view_id": "task_summary_metrics"}, "timeout_sec": 60, "handoff": "view"},
+    {"step_type": "builtin", "action": "export_report", "alias": "report", "action_args": {"title": "任务汇总（{{date}}）"}, "timeout_sec": 60},
+    {"step_type": "builtin", "action": "render_digest", "alias": "digest", "action_args": {"title": "任务/运维日报复盘", "date_note": "{{date}}"}, "timeout_sec": 60}
+  ],
+  "required_credentials": [],
+  "env_hint": "",
+  "risk_notes": ["只读本地任务与视图数据，不修改外部系统", "规则摘要需人工复核后使用"],
+  "outputs": ["任务汇总报告 report.md", "日报摘要 step-3.md"],
+  "schedule_hint": "每日 09:00（0 9 * * *）"
+}

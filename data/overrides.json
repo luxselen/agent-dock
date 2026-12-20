@@ -1,0 +1,46 @@
+{
+ "rag-tutorials-local-rag-agent": {
+  "note": "常驻 AgentOS 服务（约 7777）；需本地 Qdrant + Ollama + 模型（6333/11434，llama3.2/openhermes），非一次性脚本/常驻 AgentOS；首次运行联网下载 PDF，不建议作为检索质量一次性评估代理",
+  "risk_notes": [
+   "需本地 Qdrant(6333)、Ollama(11434) 及模型 llama3.2/openhermes（未启动时任务必然失败）",
+   "需本地 Qdrant + Ollama + 模型；非一次性脚本/常驻 AgentOS；入口为常驻 AgentOS 服务（约 7777），首次运行会联网下载示例 PDF"
+  ],
+  "required_services": [{"name": "Qdrant", "port": 6333}, {"name": "Ollama", "port": 11434}],
+  "updated_at": "2026-12-17 00:00:00"
+ },
+ "ai-agent-framework-crash-course-google-adk-crash-course-1-starter-agent": {
+  "entry": "creative_writing_agent/agent.py",
+  "kind": "script",
+  "note": "实际入口在 creative_writing_agent/agent.py，上级目录只是容器",
+  "updated_at": "2026-12-15 14:39:16"
+ },
+ "ai-agent-framework-crash-course-google-adk-crash-course-2-model-agnostic-agent": {
+  "entry": "2_1_openai_adk_agent/agent.py",
+  "kind": "script",
+  "note": "两个子代理，默认取 OpenAI 版；换 Anthropic 版改 entry 为 2_2_anthropic_adk_agent/agent.py",
+  "updated_at": "2026-12-15 14:39:16"
+ },
+ "ai-agent-framework-crash-course-google-adk-crash-course-8-simple-multi-agent": {
+  "entry": "multi_agent_researcher/agent.py",
+  "kind": "script",
+  "note": "入口在 multi_agent_researcher/agent.py，需 google-adk 运行",
+  "updated_at": "2026-12-15 14:39:16"
+ },
+ "advanced-ai-agents-multi-agent-apps-ai-speech-trainer-agent": {
+  "entry": "frontend/Home.py",
+  "kind": "streamlit",
+  "note": "前后端分离：frontend/Home.py 是 streamlit 界面，backend/main.py 是 FastAPI 服务",
+  "updated_at": "2026-12-15 15:05:01"
+ },
+ "rag-tutorials-agentic-rag-math-agent": {
+  "entry": "app/streamlit.py",
+  "kind": "streamlit",
+  "note": "入口在 app/streamlit.py，rag/ 为检索实现",
+  "updated_at": "2026-12-15 14:39:16"
+ },
+ "ai-agent-framework-crash-course-openai-sdk-crash-course-11-voice": {
+  "kind": "skill",
+  "note": "目录内只有 __init__.py，属于教学片段，不注册为可执行代理",
+  "updated_at": "2026-12-15 14:39:16"
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "rag-quality-audit",
+  "name": "RAG 检索质量评估",
+  "category": "评测",
+  "description": "RAG 检索质量评估草稿：需要模型凭证或 Ollama 环境；缺凭证会明确提示并阻止直接执行。",
+  "tags": ["需凭证", "RAG", "评测"],
+  "inputs": [
+    {"name": "topic", "label": "评估主题", "type": "text", "required": true, "placeholder": "例如：知识库问答召回质量"},
+    {"name": "instructions", "label": "补充要求", "type": "textarea", "required": false, "default": "给出指标、测试集与改进建议"}
+  ],
+  "steps": [
+    {"step_type": "builtin", "action": "render_template_text", "alias": "audit", "action_args": {"kind": "rag_audit", "topic": "{{topic}}", "instructions": "{{instructions}}"}, "timeout_sec": 60},
+    {"step_type": "builtin", "action": "export_report", "alias": "report", "action_args": {"title": "RAG 检索质量评估（{{topic}}）"}, "timeout_sec": 60}
+  ],
+  "required_credentials": ["DEEPSEEK_API_KEY"],
+  "env_hint": "可选：Ollama 本地模型；真实模型评估需在凭证页配置模型凭证，本模板不联网调用",
+  "risk_notes": ["输出为规则评估草稿，需人工或模型完善", "不自动调用外部服务"],
+  "outputs": ["评估草稿 step-1.md", "报告 report.md"],
+  "schedule_hint": "按需触发"
+}

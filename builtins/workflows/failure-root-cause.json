@@ -1,0 +1,20 @@
+{
+  "id": "failure-root-cause",
+  "name": "失败/告警根因分析草稿",
+  "category": "运维",
+  "description": "零凭证：分析失败聚类，生成带时间窗与事件的根因分析草稿（规则草稿）。",
+  "tags": ["零Key", "根因", "草稿"],
+  "inputs": [
+    {"name": "incident", "label": "事件描述", "type": "textarea", "required": true, "placeholder": "例如：昨晚定时任务连续失败"},
+    {"name": "days", "label": "回溯天数", "type": "number", "required": false, "default": "7"}
+  ],
+  "steps": [
+    {"step_type": "builtin", "action": "analyze_failures", "alias": "analyze", "action_args": {"focus": "{{incident}}", "window_days": "{{days}}"}, "timeout_sec": 60},
+    {"step_type": "builtin", "action": "render_template_text", "alias": "rca", "action_args": {"kind": "ops_rca", "topic": "{{incident}}", "days": "{{days}}"}, "timeout_sec": 60}
+  ],
+  "required_credentials": [],
+  "env_hint": "",
+  "risk_notes": ["规则草稿必须标注并人工确认后才能作为最终结论", "不自动对外发送告警或通知"],
+  "outputs": ["根因分析草稿 step-2.md"],
+  "schedule_hint": "按需触发"
+}

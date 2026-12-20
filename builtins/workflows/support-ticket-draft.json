@@ -1,0 +1,20 @@
+{
+  "id": "support-ticket-draft",
+  "name": "客服工单摘要与回复草稿",
+  "category": "客服",
+  "description": "规则草稿 + 人工确认：提炼工单摘要、分类与回复草稿；不自动发送。",
+  "tags": ["规则草稿", "客服", "人工确认"],
+  "inputs": [
+    {"name": "ticket", "label": "工单内容", "type": "textarea", "required": true, "placeholder": "粘贴客户问题与背景"},
+    {"name": "tone", "label": "回复语气", "type": "text", "required": false, "default": "礼貌、克制"}
+  ],
+  "steps": [
+    {"step_type": "builtin", "action": "render_template_text", "alias": "draft", "pause_for_approval": true, "action_args": {"kind": "support_draft", "ticket": "{{ticket}}", "tone": "{{tone}}"}, "timeout_sec": 60},
+    {"step_type": "builtin", "action": "export_report", "alias": "report", "action_args": {"title": "客服工单摘要与回复草稿"}, "timeout_sec": 60}
+  ],
+  "required_credentials": [],
+  "env_hint": "",
+  "risk_notes": ["规则草稿，回复内容需人工确认后再由人工发送", "不自动发送邮件/消息"],
+  "outputs": ["工单回复草稿 step-1.md", "工单摘要 report.md"],
+  "schedule_hint": "按需触发"
+}

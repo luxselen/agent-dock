@@ -1,0 +1,20 @@
+{
+  "id": "workflow-eval-monitor",
+  "name": "工作流评测与监控",
+  "category": "评测",
+  "description": "零凭证：刷新失败原因视图、导出任务报告、按错误类型给出失败监控摘要。",
+  "tags": ["零Key", "监控", "评测"],
+  "inputs": [
+    {"name": "focus", "label": "关注点", "type": "text", "required": false, "default": "整体稳定性", "placeholder": "例如失败率 / 缺包"}
+  ],
+  "steps": [
+    {"step_type": "builtin", "action": "refresh_view", "alias": "refresh", "action_args": {"view_id": "failure_reasons"}, "timeout_sec": 60, "handoff": "view"},
+    {"step_type": "builtin", "action": "export_report", "alias": "report", "action_args": {"title": "工作流评测与监控（{{focus}}）"}, "timeout_sec": 60},
+    {"step_type": "builtin", "action": "analyze_failures", "alias": "analyze", "action_args": {"focus": "{{focus}}", "window_days": 7}, "timeout_sec": 60}
+  ],
+  "required_credentials": [],
+  "env_hint": "",
+  "risk_notes": ["只读本地任务记录与事件", "结论为规则聚类，需人工判断根因"],
+  "outputs": ["任务汇总报告 report.md", "失败分析 step-3.md"],
+  "schedule_hint": "每日 18:00（0 18 * * *）"
+}
